@@ -1,0 +1,3 @@
+namespace loguinsimple.Application.Dtos;
+
+public record LoginResponse(string Token, DateTime ExpiresAtUtc, string Username);
