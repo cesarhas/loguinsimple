@@ -1,7 +1,7 @@
 using loguinsimple.Application.Dtos;
 namespace loguinsimple.Application.Interfaces;
  
-public interface IproductosService
+public interface IProductosService
 {
     Task<List<ProductosDto>> GetAllAsync(CancellationToken ct = default);
     Task<ProductosDto?> GetByIdAsync(int id, CancellationToken ct = default);
