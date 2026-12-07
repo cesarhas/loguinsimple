@@ -1,0 +1,25 @@
+<div class="page-header">
+  <h2>Categorías</h2>
+  <button mat-flat-button color="primary" (click)="nuevo()">Nueva</button>
+</div>
+ 
+<table mat-table [dataSource]="items" class="mat-elevation-z1">
+  <ng-container matColumnDef="Id">
+    <th mat-header-cell *matHeaderCellDef>Id</th>
+    <td mat-cell *matCellDef="let r">{{ r.Id }}</td>
+  </ng-container>
+  <ng-container matColumnDef="Nombre">
+    <th mat-header-cell *matHeaderCellDef>Nombre</th>
+    <td mat-cell *matCellDef="let r">{{ r.Nombre }}</td>
+  </ng-container>
+  <ng-container matColumnDef="acciones">
+    <th mat-header-cell *matHeaderCellDef></th>
+    <td mat-cell *matCellDef="let r">
+      <button mat-button (click)="productos(r)">Productos</button>
+      <button mat-icon-button (click)="editar(r)"><mat-icon>edit</mat-icon></button>
+      <button mat-icon-button (click)="eliminar(r)"><mat-icon>delete</mat-icon></button>
+    </td>
+  </ng-container>
+  <tr mat-header-row *matHeaderRowDef="columns"></tr>
+  <tr mat-row *matRowDef="let row; columns: columns"></tr>
+</table>

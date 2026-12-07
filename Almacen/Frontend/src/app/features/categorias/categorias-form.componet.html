@@ -1,0 +1,14 @@
+<h2>{{ id ? 'Editar' : 'Nueva' }} categoría</h2>
+<form [formGroup]="form" (ngSubmit)="guardar()" class="form-grid">
+  <mat-form-field appearance="outline">
+    <mat-label>Nombre</mat-label>
+    <input matInput formControlName="Nombre">
+    <mat-error>{{ errorText(form.controls.Nombre) }}</mat-error>
+  </mat-form-field>
+ 
+  <p class="form-error" *ngIf="error">{{ error }}</p>
+  <div>
+    <button mat-flat-button color="primary" type="submit">Guardar</button>
+    <button mat-button type="button" (click)="cancelar()">Cancelar</button>
+  </div>
+</form>
